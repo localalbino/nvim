@@ -5,6 +5,14 @@ local M = {}
 
 M.marker = "▎"
 
+-- Colorschemes may define CursorLineMarker; otherwise fall back to CursorLineNr.
+-- Re-applied on ColorScheme because :colorscheme clears highlight groups.
+local function set_marker_hl()
+    vim.api.nvim_set_hl(0, "CursorLineMarker", { link = "CursorLineNr", default = true })
+end
+set_marker_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_marker_hl })
+
 function M.render()
     local win = vim.g.statusline_winid
     if not vim.wo[win].number then
@@ -19,7 +27,7 @@ function M.render()
     num = string.rep(" ", width - #num) .. num
 
     if is_cursor then
-        return "%#EmberCursorMarker#" .. M.marker .. "%s%#CursorLineNr# " .. num .. " "
+        return "%#CursorLineMarker#" .. M.marker .. "%s%#CursorLineNr# " .. num .. " "
     end
     return "%#LineNr# %s%#LineNr# " .. num .. " "
 end

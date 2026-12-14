@@ -1,6 +1,6 @@
--- Lualine theme for the ember colorscheme. Mode colors mirror the syntax accents.
-package.loaded["ember.palette"] = nil
-local c = require("ember.palette")
+-- Lualine theme for the firefly colorscheme. Normal mode uses the UI accent.
+package.loaded["firefly.palette"] = nil
+local c = require("firefly.palette")
 
 local function mode(accent)
     return {
@@ -11,11 +11,11 @@ local function mode(accent)
 end
 
 return {
-    normal   = mode(c.orange),
+    normal   = mode(c.accent),
     insert   = mode(c.green),
-    visual   = mode(c.pink),
+    visual   = mode(c.yellow),
     replace  = mode(c.red),
-    command  = mode(c.gold),
+    command  = mode(c.pink),
     terminal = mode(c.peach),
     inactive = {
         a = { fg = c.comment, bg = c.bg_dark, gui = "bold" },

@@ -3,7 +3,8 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 require("config.options")
+require("config.keymaps")
 require("config.lsp")
 require("config.lazy")
 
-vim.cmd.colorscheme("ember") -- colors/ember.lua, palette in lua/ember/palette.lua
+vim.cmd.colorscheme("firefly") -- colors/firefly.lua, palette in lua/firefly/palette.lua

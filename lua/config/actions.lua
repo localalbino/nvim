@@ -535,6 +535,13 @@ M.list = {
     { cat = "Git", name = "Git: Stash", run = tb("git_stash"), when = in_git },
     { cat = "Git", name = "Git: Blame Current Line", alias = "annotate who", run = git_blame_line,
         when = function(ctx) return has_file(ctx) and in_git(ctx) end },
+    { cat = "Git", name = "Git: Blame File", alias = "annotate who", keys = "<leader>hB", run = cmd("Gitsigns blame"),
+        when = function(ctx) return has_file(ctx) and in_git(ctx) end },
+    { cat = "Git", name = "Git: Toggle Inline Blame", alias = "annotate who", keys = "<leader>tb",
+        run = cmd("Gitsigns toggle_current_line_blame"), when = in_git },
+    { cat = "Git", name = "Git: Preview Hunk", alias = "diff change", keys = "<leader>hp", run = cmd("Gitsigns preview_hunk"), when = in_git },
+    { cat = "Git", name = "Git: Diff File", alias = "changes compare", keys = "<leader>hd", run = cmd("Gitsigns diffthis"),
+        when = function(ctx) return has_file(ctx) and in_git(ctx) end },
     { cat = "Git", name = "Git: Find Tracked Files", run = tb("git_files"), when = in_git },
     { cat = "Git", name = "Lazygit", alias = "git ui", run = lazygit, when = exe("lazygit") },
 

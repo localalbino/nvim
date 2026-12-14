@@ -21,7 +21,7 @@ require("lazy").setup({
     -- Every file in lua/plugins/ returning a spec table is loaded automatically.
     { import = "plugins" },
   },
-  install = { colorscheme = { "ember" } },
+  install = { colorscheme = { "firefly" } },
   checker = { enabled = true, notify = false }, -- check for updates quietly
   change_detection = { notify = false },
 })
