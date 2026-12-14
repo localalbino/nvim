@@ -2,11 +2,12 @@
 --
 -- Tabs (cycle with <Tab>/<S-Tab>; the typed query carries over):
 --   All      open buffers, recent files, project files, symbols in the current buffer,
---            commands and described keymaps, in one fuzzy list
+--            named actions, commands and described keymaps, in one fuzzy list
 --   Files    project files (find_files)
 --   Symbols  LSP workspace symbols (treesitter symbols of the buffer when no LSP is attached)
 --   Text     live grep across the project
---   Actions  user/plugin commands and keymaps that have a description
+--   Actions  named actions (lua/config/actions.lua: "Terminal", "Code Actions",
+--            "Change Colorscheme", ...), then commands and described keymaps
 local M = {}
 
 M.tabs = { "All", "Files", "Symbols", "Text", "Actions" }
@@ -149,6 +150,9 @@ local function collect_buffer_symbols(bufnr)
 end
 
 local function collect_actions(bufnr)
+    -- Curated, human-named actions (lua/config/actions.lua) come first; raw commands and
+    -- described keymaps follow, minus keymaps a curated action already covers.
+    local curated, covered = require("config.actions").items(require("config.actions").context())
     local items = {}
 
     local function add_commands(cmds)
@@ -180,9 +184,9 @@ local function collect_actions(bufnr)
     local function add_maps(maps)
         for _, m in ipairs(maps) do
             local lhs = m.lhs
-            if m.desc and m.desc ~= "" and not seen[lhs] and not lhs:find("^<Plug>") then
+            local shown = lhs:gsub("^<Space>", "<leader>"):gsub("^ ", "<leader>")
+            if m.desc and m.desc ~= "" and not seen[lhs] and not covered[shown] and not lhs:find("^<Plug>") then
                 seen[lhs] = true
-                local shown = lhs:gsub("^<Space>", "<leader>"):gsub("^ ", "<leader>")
                 items[#items + 1] = {
                     tag = "Keymap",
                     icon = "󰌌",
@@ -199,7 +203,7 @@ local function collect_actions(bufnr)
     add_maps(vim.api.nvim_get_keymap("n"))
 
     table.sort(items, function(a, b) return a.name:lower() < b.name:lower() end)
-    return items
+    return vim.list_extend(curated, items)
 end
 
 -- Picker ---------------------------------------------------------------------------------------
@@ -251,6 +255,29 @@ local function make_previewer()
     })
 end
 
+-- Curated actions (item.boost) rank ahead of files/commands with a similar match, so typing
+-- "terminal" puts the Terminal action above terminal.lua. Telescope scores: lower is better,
+-- negative means filtered out. An empty prompt keeps list order (files first, like the IDE).
+local function boosted_sorter(sorter)
+    local score = sorter.scoring_function
+    sorter.scoring_function = function(self, prompt, line, entry, ...)
+        local s = score(self, prompt, line, entry, ...)
+        local item = entry and entry.value
+        if prompt ~= "" and s and s > 0 and type(item) == "table" and item.name then
+            if item.boost then s = s * 0.25 * (1 + #item.name * 0.01) end -- shorter wins ties
+            -- names that equal / start with the query beat ones that merely contain it
+            local name, q = item.name:lower(), vim.trim(prompt):lower()
+            if name == q then
+                s = s * 0.1
+            elseif vim.startswith(name, q) then
+                s = s * 0.5
+            end
+        end
+        return s
+    end
+    return sorter
+end
+
 local function list_picker(opts, items)
     local pickers = require("telescope.pickers")
     local finders = require("telescope.finders")
@@ -275,7 +302,7 @@ local function list_picker(opts, items)
                 }
             end,
         }),
-        sorter = conf.generic_sorter(opts),
+        sorter = boosted_sorter(conf.generic_sorter(opts)),
         previewer = make_previewer(),
         attach_mappings = function(prompt_bufnr, map)
             -- Files and symbols use telescope's default open; commands and keymaps run.

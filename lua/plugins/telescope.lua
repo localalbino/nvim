@@ -1,6 +1,7 @@
 -- Telescope: fuzzy finder, plus a JetBrains-style "Search Everywhere" built on it
 -- (lua/config/search_everywhere.lua). Inside Search Everywhere, <Tab>/<S-Tab> cycle the tabs
 -- All -> Files -> Symbols -> Text -> Actions, carrying the typed query along.
+-- Named actions ("Terminal", "Code Actions", "Change Colorscheme", ...) live in lua/config/actions.lua.
 local function se(tab)
     return function() require("config.search_everywhere").open(tab) end
 end
@@ -31,6 +32,11 @@ return {
             },
         },
         cmd = { "Telescope", "SearchEverywhere" },
+        init = function()
+            -- Prompts (code actions, Search Everywhere actions) open in a telescope dropdown.
+            ---@diagnostic disable-next-line: duplicate-set-field
+            vim.ui.select = function(...) return require("config.ui_select").select(...) end
+        end,
         keys = {
             -- No double-<Shift> in a terminal (Shift alone isn't a key), so <leader><leader> stands in.
             { "<leader><leader>", se("All"), desc = "Search Everywhere" },
