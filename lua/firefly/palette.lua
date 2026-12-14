@@ -7,7 +7,7 @@ local c = {
     bg        = "#131416", -- editor background
     bg_float  = "#18191c", -- floats, popup menus
     bg_alt    = "#1d1e21", -- color column, folds, statusline
-    bg_cursor = "#1a1b1e", -- cursor line
+    bg_cursor = "#251f19", -- cursor line: bg with ~8% of the orange accent, to tie it to the cursor marker
     bg_visual = "#2e2f33", -- selection
     bg_search = "#4f4330", -- search matches
 
