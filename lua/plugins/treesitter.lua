@@ -2,7 +2,7 @@
 -- which on Windows needs a C compiler on PATH (gcc from MSYS2 / clang / zig all work).
 local ensure_installed = {
     "bash", "c", "diff", "gitcommit", "html", "javascript", "json", "lua", "luadoc",
-    "markdown", "markdown_inline", "powershell", "python", "query", "regex", "toml",
+    "markdown", "markdown_inline", "powershell", "python", "query", "regex", "rust", "toml",
     "typescript", "vim", "vimdoc", "yaml",
 }
 

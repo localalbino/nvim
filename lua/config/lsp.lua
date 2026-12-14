@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         map("gd", vim.lsp.buf.definition, "Go to definition")
         map("gD", vim.lsp.buf.declaration, "Go to declaration")
-        map("<leader>e", vim.diagnostic.open_float, "Show line diagnostics")
+        map("<leader>d", vim.diagnostic.open_float, "Show line diagnostics") -- <leader>e is neo-tree
         map("<leader>q", vim.diagnostic.setloclist, "Diagnostics to location list")
 
         local client = vim.lsp.get_client_by_id(args.data.client_id)
