@@ -440,7 +440,11 @@ M.list = {
     end },
     { cat = "Problems", name = "Toggle Diagnostic Lines (inline vs. below)", alias = "virtual lines text", run = function()
         local lines = not vim.diagnostic.config().virtual_lines
-        vim.diagnostic.config({ virtual_lines = lines and { current_line = false } or false, virtual_text = not lines and { spacing = 2, source = "if_many", prefix = "●" } or false })
+        -- Both styles only show on the cursor line (see config/lsp.lua).
+        vim.diagnostic.config({
+            virtual_lines = lines and { current_line = true } or false,
+            virtual_text = not lines and { current_line = true, spacing = 2, source = "if_many", prefix = "●" } or false,
+        })
     end },
 
     -- Rust ---------------------------------------------------------------------------------------

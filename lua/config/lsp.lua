@@ -10,7 +10,9 @@ vim.diagnostic.config({
     severity_sort = true,
     underline = true,
     update_in_insert = false,
-    virtual_text = { spacing = 2, source = "if_many", prefix = "●" },
+    -- Message text only on the cursor line; elsewhere just the underline and gutter sign.
+    -- <leader>d opens the full message(s) in a float.
+    virtual_text = { current_line = true, spacing = 2, source = "if_many", prefix = "●" },
     float = { border = "rounded", source = "if_many" },
     signs = {
         text = {
