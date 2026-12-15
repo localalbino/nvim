@@ -20,7 +20,11 @@ return {
                         end,
                     },
                     "encoding",
-                    "fileformat",
+                    {
+                        "fileformat",
+                        -- line endings as text instead of OS logos
+                        symbols = { unix = "lf", dos = "crlf", mac = "cr" },
+                    },
                     "filetype",
                 },
             },
