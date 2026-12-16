@@ -8,4 +8,5 @@ require("config.lsp")
 require("config.doc_highlight") -- before plugins, so the injection queries can use it
 require("config.lazy")
 
-vim.cmd.colorscheme("firefly") -- colors/firefly.lua, palette in lua/firefly/palette.lua
+-- Last-used colorscheme (default firefly); switching schemes saves the choice for next start
+require("config.colorscheme").setup()
