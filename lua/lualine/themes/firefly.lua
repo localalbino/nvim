@@ -1,12 +1,13 @@
--- Lualine theme for the firefly colorscheme. Normal mode uses the UI accent.
+-- Lualine theme for the firefly colorscheme: "stealth" style, dark blocks that step darker
+-- toward the middle, with only the mode name in color. Normal mode uses the UI accent.
 package.loaded["firefly.palette"] = nil
 local c = require("firefly.palette")
 
 local function mode(accent)
     return {
-        a = { fg = c.bg_dark, bg = accent, gui = "bold" },
-        b = { fg = accent, bg = c.bg_visual },
-        c = { fg = c.fg_dim, bg = c.bg_alt },
+        a = { fg = accent, bg = c.bg_alt, gui = "bold" }, -- mode: colored text on the lightest block
+        b = { fg = c.fg_dim, bg = c.bg_float }, -- branch, diff, diagnostics: one step darker
+        c = { fg = c.comment, bg = c.bg_dark }, -- filename, middle fill: darkest
     }
 end
 

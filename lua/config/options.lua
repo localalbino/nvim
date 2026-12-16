@@ -20,6 +20,9 @@ opt.showmode = false
 -- Quitting with unsaved changes (:q, :qa, :e other-file, ...) asks Save / Discard / Cancel instead of failing with E37
 opt.confirm = true
 
+-- No swap files: no .swp clutter and no "swap file already exists" prompts (E325)
+opt.swapfile = false
+
 -- No dedicated command-line row: typing ":" draws the command line over the statusline instead.
 -- ui2 (Neovim's new built-in message/cmdline UI, still experimental) makes this work cleanly:
 -- the cmdline overlays rather than resizing windows, and messages pop up in a small float
