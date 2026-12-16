@@ -417,7 +417,11 @@ M.list = {
     { cat = "Code", name = "Parameter Info (Signature Help)", alias = "signature arguments", run = function() vim.lsp.buf.signature_help() end,
         when = has_lsp("textDocument/signatureHelp") },
     { cat = "Code", name = "Toggle Inlay Hints", alias = "type hints", keys = "<leader>th", when = has_lsp("textDocument/inlayHint"),
-        run = function(ctx) vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ctx.buf }), { bufnr = ctx.buf }) end },
+        run = function()
+            local on = not vim.lsp.inlay_hint.is_enabled()
+            vim.lsp.inlay_hint.enable(on)
+            notify("Inlay hints " .. (on and "on" or "off"))
+        end },
     { cat = "Code", name = "Restart Language Server", alias = "lsp reload", run = cmd("LspRestart"), when = any_lsp },
     { cat = "Code", name = "Stop Language Server", alias = "lsp", run = cmd("LspStop"), when = any_lsp },
     { cat = "Code", name = "Language Server Info", alias = "lsp health status", run = cmd("LspInfo") },
@@ -519,6 +523,7 @@ M.list = {
     { cat = "View", name = "Toggle Relative Line Numbers", alias = "gutter", run = toggle_local("relativenumber", "Relative numbers") },
     { cat = "View", name = "Toggle Show Whitespace", alias = "invisible characters list tabs", run = toggle_local("list", "Whitespace") },
     { cat = "View", name = "Toggle Spell Check", alias = "spelling", run = toggle_local("spell", "Spell check") },
+    { cat = "View", name = "Toggle Indent Guides", alias = "indent lines blankline ibl", run = cmd("IBLToggle") },
     { cat = "View", name = "Toggle Cursor Line Highlight", run = toggle_local("cursorline", "Cursor line") },
     { cat = "View", name = "Toggle Right Margin (Color Column)", alias = "ruler guide", run = toggle_colorcolumn },
     { cat = "View", name = "Toggle Maximize Window", alias = "zoom fullscreen", run = toggle_maximize },

@@ -19,6 +19,7 @@ local c = {
     fg_gutter = "#4f5166", -- line numbers, non-text
     comment   = "#6d7089",
     border    = "#2a2b38",
+    indent    = "#1f1f29", -- indent guides: halfway between bg and border
 
     -- Accents: cool and vivid; the dark background keeps them from feeling loud
     purple    = "#b48cff",

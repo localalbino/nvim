@@ -240,6 +240,9 @@ function M.load()
         GitSignsUntracked          = { fg = c.fg_gutter },
         GitSignsCurrentLineBlame   = { fg = c.fg_gutter, italic = true },
 
+        IblIndent                  = { fg = c.indent, nocombine = true }, -- indent guides: barely there
+        IblScope                   = { fg = c.border, nocombine = true }, -- guide of the block the cursor is in: one step up
+
         LazyNormal                 = { fg = c.fg, bg = c.bg_float },
         LazyButton                 = { fg = c.fg, bg = c.bg_alt },
         LazyButtonActive           = { fg = c.bg, bg = c.accent, bold = true },

@@ -24,6 +24,10 @@ vim.diagnostic.config({
     },
 })
 
+-- Inlay hints (inferred types, parameter names) on by default in every buffer whose server
+-- supports them. Toggle with <leader>th or "Toggle Inlay Hints" in Search Everywhere.
+vim.lsp.inlay_hint.enable(true)
+
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("user_lsp_attach", { clear = true }),
     callback = function(args)
@@ -39,7 +43,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local client = vim.lsp.get_client_by_id(args.data.client_id)
         if client and client:supports_method("textDocument/inlayHint") then
             map("<leader>th", function()
-                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = args.buf }), { bufnr = args.buf })
+                local on = not vim.lsp.inlay_hint.is_enabled()
+                vim.lsp.inlay_hint.enable(on) -- global, so the choice carries to other buffers
+                vim.notify("Inlay hints " .. (on and "on" or "off"), vim.log.levels.INFO, { title = "LSP" })
             end, "Toggle inlay hints")
         end
     end,
