@@ -507,6 +507,8 @@ M.list = {
     { cat = "Terminal", name = "New Terminal", alias = "shell console another second", run = new_terminal },
     { cat = "Terminal", name = "Select Terminal", alias = "switch shell", run = cmd("TermSelect") },
     { cat = "Terminal", name = "Toggle All Terminals", alias = "hide show", run = cmd("ToggleTermToggleAll") },
+    { cat = "Terminal", name = "Claude Code", alias = "ai assistant agent chat anthropic split", keys = "<leader>cc",
+        run = function() require("config.claude").toggle() end },
     { cat = "Terminal", name = "Send Current Line to Terminal", alias = "repl", run = cmd("ToggleTermSendCurrentLine") },
 
     -- View / Window ------------------------------------------------------------------------------

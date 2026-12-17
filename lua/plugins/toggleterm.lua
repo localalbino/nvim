@@ -1,5 +1,6 @@
 -- toggleterm: a terminal panel docked at the bottom, like an IDE's terminal tab.
 -- <C-\> toggles it from normal, insert or terminal mode; <leader>tt does the same.
+-- <leader>cc toggles Claude Code in a right-hand split (see lua/config/claude.lua).
 -- A count picks the terminal: 2<C-\> opens a second, separate one.
 -- Inside the terminal, <Esc><Esc> drops to normal mode and <C-h/j/k/l> move between windows.
 return {
@@ -11,6 +12,7 @@ return {
             { [[<C-\>]], desc = "Terminal: toggle", mode = { "n", "i", "t" } },
             { "<leader>tt", "<cmd>ToggleTerm direction=horizontal<cr>", desc = "Terminal: toggle bottom panel" },
             { "<leader>tf", "<cmd>ToggleTerm direction=float<cr>", desc = "Terminal: toggle float" },
+            { "<leader>cc", function() require("config.claude").toggle() end, desc = "Claude Code: toggle split" },
         },
         opts = {
             open_mapping = [[<C-\>]],
