@@ -20,8 +20,10 @@ return {
             signature = { enabled = true },
             sources = {
                 default = { "lazydev", "lsp", "path", "snippets", "buffer" },
+                per_filetype = { gitignore = { "gitignore", "buffer" } },
                 providers = {
                     lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
+                    gitignore = { name = "Files", module = "config.gitignore_source", score_offset = 50 },
                 },
             },
             fuzzy = { implementation = "prefer_rust_with_warning" },
