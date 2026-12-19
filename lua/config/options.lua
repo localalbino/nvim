@@ -23,6 +23,9 @@ opt.confirm = true
 -- No swap files: no .swp clutter and no "swap file already exists" prompts (E325)
 opt.swapfile = false
 
+-- Sync yank/delete/paste with the system clipboard (+ register)
+opt.clipboard = "unnamedplus"
+
 -- No dedicated command-line row: typing ":" draws the command line over the statusline instead.
 -- ui2 (Neovim's new built-in message/cmdline UI, still experimental) makes this work cleanly:
 -- the cmdline overlays rather than resizing windows, and messages pop up in a small float
